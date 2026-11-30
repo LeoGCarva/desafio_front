@@ -17,7 +17,7 @@ export type UsersType = {
   bloodGroup: string;
   height: number;
   weight: number;
-  eyeColor: number;
+  eyeColor: string;
   hair: {
     color: string;
     type: string;

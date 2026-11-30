@@ -4,7 +4,7 @@ import type { UsersType } from "../types/UserType";
 import type { UsersResponse } from "../types/UsersResponse";
 
 export default function UserList() {
-  const [users, setUsers] = useState<UsersType[] | []>([]);
+  const [users, setUsers] = useState<UsersType[]>([]);
   const [userPagination, setUserPagination] = useState<number>(0);
   const [search, setSearch] = useState<string>("");
   const [loading, setLoading] = useState<boolean>(true);
