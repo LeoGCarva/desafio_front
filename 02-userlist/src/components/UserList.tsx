@@ -1,16 +1,10 @@
 import { useEffect, useState } from "react";
 import "./UserList.css";
-
-type UsersType = {
-  id: number;
-  firstName: string;
-  lastName: string;
-  age: number;
-  email: string;
-};
+import type { UsersType } from "../types/UserType";
+import type { UsersResponse } from "../types/UsersResponse";
 
 export default function UserList() {
-  const [users, setUsers] = useState<UsersType[]>([]);
+  const [users, setUsers] = useState<UsersType[] | []>([]);
   const [userPagination, setUserPagination] = useState<number>(0);
   const [search, setSearch] = useState<string>("");
   const [loading, setLoading] = useState<boolean>(true);
@@ -22,7 +16,7 @@ export default function UserList() {
         const response = await fetch("https://dummyjson.com/users?limit=100");
 
         if (response.ok) {
-          const data = await response.json();
+          const data: UsersResponse = await response.json();
           return setUsers(data.users);
         }
 
